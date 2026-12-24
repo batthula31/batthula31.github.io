@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Srikar Batthula</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Srikar Batthula, master's student in AI for smart sensors at TH Deggendorf. Projects with sensors, cameras and machine learning. Looking for a master's thesis, an internship or a working-student job.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231b3fd6'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2338e0a0'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--blue:#1b3fd6;--deep:#112b9c;--mint:#38e0a0;--night:#0d1428;
+--bg:light-dark(#fff,#0b1020);--ink:light-dark(#10162b,#eef1ff);--soft:light-dark(#4b5370,#aeb6d4);--tint:light-dark(#e6ebff,#17204a);--line:light-dark(#c9d1f2,#2c3870);--link:light-dark(#1b3fd6,#9db0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.06;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,58px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:clamp(23px,2.6vw,30px);line-height:1.12}
+p{margin:0;max-width:62ch}a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px,calc(50vw - 600px))}
+.blue{background:var(--blue);color:#fff}.blue a{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid #fff}
+.blue .btn.main{background:var(--mint);border-color:var(--mint);color:#06251a}
+.btn:hover{filter:brightness(1.1)}
+
+.hero{padding-top:18px}
+nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 22px;margin-bottom:clamp(20px,3.5vw,44px)}
+nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.who{display:flex;gap:20px;align-items:center;margin-bottom:26px}
+.who img{width:clamp(96px,11vw,132px);height:auto;aspect-ratio:7/8;object-fit:cover;border-radius:18px;flex:none}
+.lead{font-size:clamp(21px,2.3vw,27px);line-height:1.28;font-weight:600;margin-bottom:14px}
+.hero .links{margin-top:26px}
+
+.cab{background:var(--night);border-radius:26px;padding:16px;box-shadow:0 14px 0 var(--deep)}
+.scr{height:clamp(210px,24vw,270px);border-radius:14px;background:#17213f;color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:16px;touch-action:manipulation}
+.lamp{width:92px;height:92px;border-radius:50%;background:#33406a;transition:none}
+.wait .lamp{background:#ff4d4d}.go .lamp{background:var(--mint);box-shadow:0 0 0 12px #38e0a033}
+.scr b{font-size:25px;line-height:1.1;font-stretch:115%;font-weight:800}.scr span{color:#c3ccee;font-size:15px}
+.keys{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;align-items:end;padding:20px 6px 6px}
+.keys button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:10px;color:#fff;font-weight:600;font-size:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.keys button:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:14px}
+.keys i{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 42%,var(--c) 0 56%,var(--d) 57%);border:5px solid #2a3560;box-shadow:0 5px 0 #050915}
+.keys button:active i{transform:translateY(4px);box-shadow:0 1px 0 #050915}
+.keys .big i{width:88px;height:88px}
+.tries{display:flex;justify-content:space-between;gap:8px;margin:26px 4px 0;font-size:15px;color:#dfe5ff}
+.tries b{font-variant-numeric:tabular-nums;color:#fff}
+
+.want{background:var(--mint);color:#06251a;padding-block:clamp(26px,3.4vw,42px)}
+.want ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px}
+.want strong{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:115%;font-weight:800;line-height:1.15}
+
+.work{display:grid;gap:clamp(48px,6.5vw,88px);margin-top:clamp(28px,4vw,48px)}
+.work article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.fig{background:var(--tint);border-radius:22px;padding:clamp(18px,2.6vw,30px);margin:0}
+.fig svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;line-height:1.45;color:var(--soft);margin-top:14px}
+.meta{color:var(--soft);font-size:15px;margin:8px 0 14px}
+.work p+p{margin-top:10px}.tech{font-size:15px;font-weight:600}
+.go2{display:inline-block;padding:10px 0;font-weight:700}
+.bar{display:grid;grid-template-columns:8.6em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px;margin-top:9px;line-height:1.25}
+.bar div{height:20px;border-radius:0 5px 5px 0;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:0 5px 5px 0;background:var(--link)}.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.bar.low i{background:#ff4d4d}
+.fig h4{margin:0 0 14px;font-size:16px;line-height:1.35}
+.axis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.axis b{display:block;font-size:clamp(24px,3.2vw,38px);font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.axis span{font-size:15px;color:var(--soft)}
+
+.tint{background:var(--tint)}
+.more{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3.4vw,44px) clamp(24px,4vw,56px)}
+.more h3{font-size:21px;margin-bottom:8px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,5vw,72px)}
+.tl{list-style:none;margin:28px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 26px 28px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--link)}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:5.5px;top:23px;bottom:-2px;width:2px;background:var(--line)}
+.tl strong{display:block;font-size:18px;line-height:1.3}.tl span{color:var(--soft);font-size:15px;display:block}
+dl{margin:28px 0 0}dt{font-weight:700;margin-top:18px}dt:first-child{margin-top:0}dd{margin:2px 0 0;color:var(--soft)}
+.mail{display:inline-block;font-size:clamp(19px,3.4vw,34px);font-weight:700;font-stretch:108%;margin:20px 0 24px;overflow-wrap:anywhere}
+.foot{margin-top:44px;font-size:14px;color:#d5dcff}
+
+@media(max-width:860px){.top,.work article,.cols{grid-template-columns:minmax(0,1fr)}.cab{max-width:560px}}
+@media(max-width:600px){.want ul,.more{grid-template-columns:minmax(0,1fr)}nav{justify-content:space-between;gap:0 12px}.bar{grid-template-columns:7.6em minmax(0,1fr) 2.4em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.cab,nav{display:none}}
+</style>
+</head>
+<body>
+<header class="band blue hero">
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#studies">Studies</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="top">
+<div>
+<div class="who"><img src="photo.jpg" alt="Portrait of Srikar Batthula" width="420" height="480"><h1>Srikar Batthula</h1></div>
+<p class="lead">I build AI for sensors, cameras and small devices.</p>
+<p>I study Artificial Intelligence for Smart Sensors and Actuators (M.Eng.) at TH Deggendorf in Germany. My background joins electrical engineering, computer science and applied AI.</p>
+<div class="links"><a class="btn main" href="mailto:batthulasrikar123@gmail.com">Email me</a><a class="btn" href="Srikar_Batthula_CV.pdf">CV (PDF)</a><a class="btn" href="https://github.com/batthula31">GitHub</a></div>
+</div>
+<div class="cab" id="cab" role="group" aria-label="Reaction test">
+<div class="scr" id="scr"><div class="lamp"></div><b id="msg" aria-live="polite">How fast are you?</b><span id="sub">Press Start. When the lamp turns green, press React.</span></div>
+<div class="keys">
+<button id="start" type="button"><i style="--c:#fff;--d:#c9cfe2"></i>Start</button>
+<button id="react" type="button" class="big"><i style="--c:#4a78ff;--d:#2247d8"></i>React</button>
+<button id="stop" type="button"><i style="--c:#ffd84a;--d:#d9a900"></i>Stop</button>
+</div>
+<div class="tries" id="tries"></div>
+</div>
+</div>
+</header>
+
+<section class="band want" aria-label="What I am looking for"><ul>
+<li><strong>Master’s thesis</strong>Summer semester 2027</li>
+<li><strong>Internship</strong>Germany or elsewhere in Europe</li>
+<li><strong>Working-student job</strong>AI with sensors, cameras or edge devices</li>
+</ul></section>
+
+<main>
+<section class="band" id="projects">
+<h2>Projects</h2>
+<div class="work">
+
+<article>
+<figure class="fig"><svg viewBox="0 0 400 250" role="img" aria-label="Two time lines. Pi 1 sends at t1, Pi 2 receives at t2 and answers at t3, Pi 1 receives at t4.">
+<g font-family="Archivo,Arial,sans-serif" font-size="17" font-weight="700" fill="var(--ink)">
+<rect x="0" y="34" width="62" height="44" rx="8" fill="var(--link)"/><rect x="0" y="164" width="62" height="44" rx="8" fill="var(--link)"/>
+<g fill="var(--bg)" text-anchor="middle"><text x="31" y="62">Pi 1</text><text x="31" y="192">Pi 2</text></g>
+<path d="M62 56H400M62 186H400" stroke="var(--line)" stroke-width="4"/>
+<path d="M110 56L180 180M260 186L330 62" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<path d="M166 172l16 12 1-20zM316 71l16-12 1 20z" stroke="none"/>
+<path d="M183 186H260" stroke="var(--link)" stroke-width="8"/>
+<circle cx="110" cy="56" r="7"/><circle cx="183" cy="186" r="7"/><circle cx="260" cy="186" r="7"/><circle cx="333" cy="56" r="7"/>
+<g text-anchor="middle"><text x="110" y="36">t1</text><text x="183" y="218">t2</text><text x="260" y="218">t3</text><text x="333" y="36">t4</text><text x="221" y="126" font-size="16">network</text></g></g></svg>
+<figcaption>Round trip = (t4 − t1) − (t3 − t2). Half of it is the estimated delay in one direction.</figcaption></figure>
+<div><h3>Latency Challenge with two Raspberry Pis</h3>
+<p class="meta">University team project, Edge Device Architectures, grade 1.7, 2026</p>
+<p>Two Raspberry Pis measure their network delay and the reaction time of two players, without the internet. The program adds the estimated delay to the time of the first player, so the game is fair for both.</p>
+<p>The test at the top of this page is a small browser version for one player.</p>
+<p class="tech">Python, Pygame, TCP/UDP, I²C, ADS1115</p>
+<a class="go2" href="https://github.com/batthula31/latency-challenge-raspberry-pi">Code and report of Latency Challenge</a></div>
+</article>
+
+<article>
+<figure class="fig"><svg viewBox="0 0 400 250" role="img" aria-label="Drawing of a red car. A box marks the car and the number plate is read as DEG SB 27.">
+<ellipse cx="200" cy="220" rx="150" ry="9" fill="var(--line)"/>
+<rect x="76" y="176" width="36" height="42" rx="8" fill="#10162b"/><rect x="288" y="176" width="36" height="42" rx="8" fill="#10162b"/>
+<path d="M112 98Q124 44 146 40H254Q276 44 288 98Z" fill="#c42f3b"/>
+<path d="M127 94Q136 57 152 53H248Q264 57 273 94Z" fill="#1d2747"/><path d="M127 94Q136 57 152 53H186L160 94Z" fill="#33406a"/>
+<path d="M66 118Q68 96 96 94H304Q332 96 334 118V186Q334 198 320 198H80Q66 198 66 186Z" fill="#e5414e"/>
+<path d="M66 164H334V186Q334 198 320 198H80Q66 198 66 186Z" fill="#a92832"/>
+<rect x="72" y="112" width="46" height="24" rx="7" fill="#ffd3c9"/><rect x="282" y="112" width="46" height="24" rx="7" fill="#ffd3c9"/>
+<rect x="138" y="140" width="124" height="30" rx="4" fill="#fff" stroke="#10162b" stroke-width="2"/><rect x="139" y="141" width="13" height="28" rx="3" fill="#1b3fd6"/>
+<text x="207" y="162" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="20" font-weight="700" fill="#10162b">DEG SB 27</text>
+<rect x="48" y="28" width="304" height="200" fill="none" stroke="#12b87a" stroke-width="4"/>
+<rect x="48" y="4" width="52" height="26" fill="#12b87a"/><text x="74" y="23" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="17" font-weight="700" fill="#06251a">car</text>
+</svg>
+<figcaption>YOLOv8 marks the car, then EasyOCR reads the text. Drawing with an invented plate.</figcaption></figure>
+<div><h3>Number plate recognition</h3>
+<p class="meta">University team project, Computer Vision, 2025</p>
+<p>A web app that finds number plates in a photo and reads them. You can upload a photo or use the camera.</p>
+<p>It uses the ready-made YOLOv8 model. The next step would be to train it on number plates and to measure how often it reads them correctly.</p>
+<p class="tech">Python, YOLOv8, EasyOCR, OpenCV, Streamlit</p>
+<a class="go2" href="https://github.com/batthula31/number-plate-recognition">Code and report of the plate reader</a></div>
+</article>
+
+<article>
+<figure class="fig"><h4>How close my model’s comments are to the correct ones (ROUGE-1, best is 1)</h4>
+<div class="bar"><span>Code from its training</span><div><i style="width:85%"></i></div><b>0.85</b></div>
+<div class="bar low"><span>New code</span><div><i style="width:17%"></i></div><b>0.17</b></div>
+<figcaption>The model learned its 50 examples by heart. It did not learn to understand code.</figcaption></figure>
+<div><h3>Code comments with Transformers</h3>
+<p class="meta">Case study, Machine Learning and Deep Learning, grade 1.3, 2025 to 2026</p>
+<p>I trained a small Transformer from scratch in PyTorch and compared it with the pre-trained model CodeT5-small. A web app shows the generated comment, a syntax check and the scores.</p>
+<p>Both models wrote poor comments. I learned why: 50 examples are far too few, and good scores on training data prove nothing.</p>
+<p class="tech">Python, PyTorch, Hugging Face, Streamlit</p>
+<a class="go2" href="https://github.com/batthula31/ai-code-comment-generator">Code of the comment generator</a></div>
+</article>
+
+<article>
+<figure class="fig"><h4>Balance of precision and recall (F1 score, best is 1)</h4>
+<div id="f1"></div>
+<figcaption>Mean of a 5-fold cross-validation on 614 people. The differences are too small for a clear winner.</figcaption></figure>
+<div><h3>Diabetes prediction</h3>
+<p class="meta">Topic of my bachelor’s project, new version from 2026</p>
+<p>Six machine-learning models predict diabetes from eight medical values. The data has many missing values, so I fill them in without letting test data leak into the training.</p>
+<p>The best model still misses more than a third of the people with diabetes. That is too many for medical use.</p>
+<p class="tech">Python, scikit-learn, XGBoost, Pandas</p>
+<a class="go2" href="https://github.com/batthula31/diabetes-prediction">Code and report of the diabetes project</a></div>
+</article>
+
+<article>
+<figure class="fig"><h4>One line from the serial monitor, board lying flat</h4>
+<div class="axis"><div><b>0.03</b><span>X</span></div><div><b>0.00</b><span>Y</span></div><div><b>1.01</b><span>Z</span></div></div>
+<figcaption>Acceleration in g. At rest the sensor feels only gravity, so Z is close to 1.</figcaption></figure>
+<div><h3>Arduino sensor readout</h3>
+<p class="meta">2025</p>
+<p>An Arduino Nano 33 BLE Sense reads acceleration, temperature and humidity and sends the values to the computer.</p>
+<p class="tech">C++, Arduino</p>
+<a class="go2" href="https://github.com/batthula31/sensor-interfacing-with-raspberry-pi-and-arduino">Code of the sensor readout</a></div>
+</article>
+</div>
+</section>
+
+<section class="band tint">
+<h2>More projects</h2>
+<p style="margin-top:12px">I worked on these topics during my bachelor’s degree and an internship. The code on GitHub is a new version from 2026.</p>
+<ul class="more">
+<li><h3>Private profile matching</h3><p>Finds people with the same interests while the servers see only encrypted values. Python, ElGamal encryption.</p><a class="go2" href="https://github.com/batthula31/private-profile-matching">Code of profile matching</a></li>
+<li><h3>Click fraud detection</h3><p>Checks if a real touch came before each click on an ad. Tested with simulated data. Python.</p><a class="go2" href="https://github.com/batthula31/click-fraud-detection">Code of click fraud detection</a></li>
+<li><h3>Health care website</h3><p>Patients book a free time with a doctor, and nobody gets the same time twice. PHP, MySQL.</p><a class="go2" href="https://github.com/batthula31/health-care-website">Code of the health care website</a></li>
+<li><h3>Library website</h3><p>Students search for books and request them, and the admin hands them out. PHP, MySQL.</p><a class="go2" href="https://github.com/batthula31/library-website">Code of the library website</a></li>
+</ul>
+</section>
+
+<div class="band cols">
+<section id="studies"><h2>Studies and internships</h2>
+<ol class="tl">
+<li><strong>M.Eng. Artificial Intelligence for Smart Sensors and Actuators</strong><span>TH Deggendorf, Campus Cham, since March 2025</span><span>Best grades: 1.3 in Machine and Deep Learning, 1.7 in Edge Device Architectures (1.0 is the best grade)</span></li>
+<li><strong>Internship, Java Programming for AI</strong><span>DevSkillHub, Hyderabad, May to June 2024</span></li>
+<li><strong>B.Tech. Computer Science</strong><span>Jawaharlal Nehru Technological University Hyderabad, 2021 to 2024</span></li>
+<li><strong>Internship, Web Development</strong><span>Skill Vertex, Hyderabad, October to December 2022</span></li>
+<li><strong>Diploma in Electrical and Electronics Engineering</strong><span>Government Polytechnic, Nalgonda, 2018 to 2021</span></li>
+</ol></section>
+<section id="skills"><h2>Skills</h2>
+<dl>
+<dt>Machine learning</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, Pandas, NumPy, Matplotlib</dd>
+<dt>Computer vision</dt><dd>OpenCV, YOLOv8, EasyOCR</dd>
+<dt>Hardware and networks</dt><dd>Raspberry Pi, ESP32, Arduino, I²C, TCP/UDP</dd>
+<dt>Programming</dt><dd>Python (main language), C++, C, Java, JavaScript, SQL, PHP</dd>
+<dt>Tools and web</dt><dd>Git, GitHub, Streamlit, Jupyter Notebook, HTML, CSS, AngularJS</dd>
+<dt>Languages</dt><dd>English (very good), German (beginner, A2 planned for summer 2027), Telugu (native)</dd>
+</dl></section>
+</div>
+</main>
+
+<footer class="band blue" id="contact">
+<h2>Do you have a thesis topic or a job for me?</h2>
+<a class="mail" href="mailto:batthulasrikar123@gmail.com">batthulasrikar123@gmail.com</a>
+<div class="links"><a class="btn main" href="Srikar_Batthula_CV.pdf">CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/srikar-batthula-71b3a71a3">LinkedIn</a><a class="btn" href="https://github.com/batthula31">GitHub</a></div>
+<p class="foot">Srikar Batthula, Cham, Germany</p>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('f1').innerHTML=[['XGBoost',.64],['Decision tree',.64],['AdaBoost',.62],['KNN',.60],['Neural network',.59],['SVM',.58]]
+ .map(([n,v])=>`<div class="bar"><span>${n}</span><div><i style="width:${v*100}%"></i></div><b>${v.toFixed(2)}</b></div>`).join('');
+
+// Reaction test: idle -> wait (random 1.5 to 4 s, as in the game) -> go -> idle
+let state='idle',t0=0,timer=0,times=[];
+const show=(s,m,u)=>{state=s;$('scr').className='scr '+s;$('msg').textContent=m;$('sub').textContent=u};
+const board=()=>{$('tries').innerHTML=[0,1,2].map(i=>`<span>Try ${i+1}: <b>${times[i]?times[i]+' ms':'–'}</b></span>`).join('')};
+const start=()=>{
+ if(state==='wait'||state==='go')return;
+ if(times.length===3){times=[];board()}
+ show('wait','Wait for green','Do not press yet.');
+ timer=setTimeout(()=>{show('go','React!','Press the blue button.');requestAnimationFrame(()=>{t0=performance.now()})},1500+Math.random()*2500);
+ t0=0;
+};
+const react=()=>{
+ if(state==='wait'){clearTimeout(timer);show('idle','Too early!','Press Start to try again.')}
+ else if(state==='go'){
+  const ms=Math.max(1,Math.round(performance.now()-(t0||performance.now())));times.push(ms);board();
+  if(times.length<3)show('idle',ms+' ms','Press Start for try '+(times.length+1)+' of 3.');
+  else show('idle','Average: '+Math.round(times.reduce((a,b)=>a+b)/3)+' ms','Press Start to play again.');
+ }
+};
+const stop=()=>{clearTimeout(timer);times=[];board();show('idle','How fast are you?','Press Start. When the lamp turns green, press React.')};
+// Pointer events react on the press, click covers the keyboard
+for(const [id,f] of [['start',start],['react',react],['stop',stop]]){
+ $(id).addEventListener('pointerdown',e=>{if(e.button===0)f()});
+ $(id).addEventListener('click',e=>{if(e.detail===0)f()});
+}
+board();
+}
+</script>
+</body>
+</html>
