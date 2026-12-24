@@ -74,24 +74,45 @@ figcaption{font-size:14px;line-height:1.45;color:var(--soft);margin-top:14px}
 .more h3{font-size:21px;margin-bottom:8px}
 
 .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,5vw,72px)}
-.tl{list-style:none;margin:28px 0 0;padding:0}
+.tl{list-style:none;margin:20px 0 0;padding:0}
 .tl li{position:relative;padding:0 0 26px 28px}
 .tl li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--link)}
 .tl li:not(:last-child)::after{content:"";position:absolute;left:5.5px;top:23px;bottom:-2px;width:2px;background:var(--line)}
 .tl strong{display:block;font-size:18px;line-height:1.3}.tl span{color:var(--soft);font-size:15px;display:block}
-dl{margin:28px 0 0}dt{font-weight:700;margin-top:18px}dt:first-child{margin-top:0}dd{margin:2px 0 0;color:var(--soft)}
 .mail{display:inline-block;font-size:clamp(19px,3.4vw,34px);font-weight:700;font-stretch:108%;margin:20px 0 24px;overflow-wrap:anywhere}
 .foot{margin-top:44px;font-size:14px;color:#d5dcff}
 
+.hero,#contact{position:relative;isolation:isolate;overflow:hidden}.pcb{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sig path{stroke-dasharray:4 200;stroke-dashoffset:4;animation:sig 7s linear infinite}.sig path+path{animation-delay:3s}
+@keyframes sig{60%,to{stroke-dashoffset:-104}}
+.abt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);margin-top:24px}
+.big p{font-size:clamp(18px,1.75vw,21px);line-height:1.5}.big p+p{margin-top:16px}
+.lang{list-style:none;margin:0;padding:0;display:grid;gap:16px;align-content:start}.lang li{color:var(--soft)}.lang strong{display:block;color:var(--ink);font-size:20px;line-height:1.3}
+.gap{margin-top:clamp(40px,5vw,64px)}.gap2{margin-top:30px}
+.path{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:22px;overflow:hidden}
+.path li{padding:24px 22px 28px;background:var(--tint)}.path li:nth-child(2){background:light-dark(#c4d0ff,#213078)}.path li:nth-child(3){background:var(--blue);color:#fff}.path .next{background:var(--mint);color:#06251a}
+.path svg{width:92px;height:auto;display:block;margin-bottom:20px}.path time{font-size:15px;font-weight:600}.path strong{display:block;font-size:20px;line-height:1.2;margin:4px 0 8px;font-stretch:108%}.path p{font-size:16px;line-height:1.45}
+.can{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.6vw,48px) clamp(24px,5vw,72px)}.can h3{margin-bottom:8px}.can .tech{margin-top:10px;color:var(--link)}
+.photo{margin:0}.photo img{display:block;width:100%;height:auto;border-radius:22px}
+.work .feat{grid-template-columns:minmax(0,1fr)}.feat>.photo{grid-column:1/-1}.feat>.photo img{aspect-ratio:2/1;object-fit:cover;object-position:50% 12%}
+.fside,.ftext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px)}.fside .photo img{border-radius:14px}
+.pts{margin:8px 0 0;padding-left:20px}.pts li{margin:5px 0}.pts li::marker{color:var(--link)}
+.flow{list-style:none;margin:16px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;font-weight:600}.flow li{position:relative;background:var(--tint);border-radius:8px;padding:6px 12px}.flow li:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:8px;height:8px;border:solid var(--link);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.pic{aspect-ratio:2/1;border-radius:18px;overflow:hidden;background:var(--bg);margin-bottom:18px}.pic img,.pic svg{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.gr{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;line-height:1.3}.gr b{display:block;font-size:clamp(40px,5vw,62px);font-stretch:112%;font-weight:800;line-height:1.1;color:var(--link)}
+.chips{list-style:none;margin:16px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.chips li{background:var(--tint);border-radius:8px;padding:7px 13px;font-weight:600;font-size:16px}
+.tl p{margin-top:6px}.cols{margin-top:30px}
+
+@media(max-width:860px){.abt{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.top,.work article,.cols{grid-template-columns:minmax(0,1fr)}.cab{max-width:560px}}
-@media(max-width:600px){.want ul,.more{grid-template-columns:minmax(0,1fr)}nav{justify-content:space-between;gap:0 12px}.bar{grid-template-columns:7.6em minmax(0,1fr) 2.4em}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){nav{font-size:15.5px}.fside,.ftext{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.path li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:18px}.path svg{width:72px;grid-row:1/4}.path strong,.path p{grid-column:2}.feat>.photo img{aspect-ratio:4/3}.gr{gap:12px;font-size:15px}.want ul,.more,.can{grid-template-columns:minmax(0,1fr)}nav{justify-content:space-between;gap:0 12px}.bar{grid-template-columns:7.6em minmax(0,1fr) 2.4em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sig{display:none}}
 @media print{.cab,nav{display:none}}
 </style>
 </head>
 <body>
-<header class="band blue hero">
-<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#studies">Studies</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<header class="band blue hero"><svg class="pcb" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#3457ea" stroke-width="5" stroke-linejoin="round"><path d="M1400 60H1220L1130 150H900"/><path d="M1400 100H1240L1150 190H980"/><path d="M1400 610H1180L1090 520H1010"/><path d="M1400 650H1160L1060 550V470"/><path d="M0 640H300L380 560H700L760 620V700"/><path d="M560 0V60L620 120H760"/><path d="M600 0V44L640 84H820"/></g><g fill="#1b3fd6" stroke="#3457ea" stroke-width="5"><circle cx="888" cy="150" r="11"/><circle cx="968" cy="190" r="11"/><circle cx="998" cy="520" r="11"/><circle cx="1060" cy="458" r="11"/><circle cx="772" cy="120" r="11"/><circle cx="832" cy="84" r="11"/></g><g class="sig" fill="none" stroke="#38e0a0" stroke-width="5" stroke-linecap="round"><path pathLength="100" d="M0 640H300L380 560H700L760 620V700"/><path pathLength="100" d="M1400 60H1220L1130 150H900"/></g></svg>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#studies">Studies</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="top">
 <div>
 <div class="who"><img src="photo.jpg" alt="Portrait of Srikar Batthula" width="420" height="480"><h1>Srikar Batthula</h1></div>
@@ -118,12 +139,56 @@ dl{margin:28px 0 0}dt{font-weight:700;margin-top:18px}dt:first-child{margin-top:
 </ul></section>
 
 <main>
+<section class="band" id="about">
+<h2>About me</h2>
+<div class="abt">
+<div class="big">
+<p>I started with electrical engineering, continued with computer science, and now I study AI for sensors. So I can work on a whole project: connect the hardware, write the program and test the model.</p>
+<p>I came from India to study in Germany and live in Cham, Bavaria. I am most interested in computer vision, image processing and deep learning. In my free time I like cricket and volleyball.</p>
+</div>
+<ul class="lang">
+<li><strong>English</strong>Very good, the language of my studies</li>
+<li><strong>German</strong>Beginner, A2 planned for summer 2027</li>
+<li><strong>Telugu</strong>Native language</li>
+</ul>
+</div>
+<h3 class="gap">My path from electronics to AI</h3>
+<ol class="path">
+<li><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40H24L30 24L42 56L54 24L66 56L72 40H88"/><circle cx="101" cy="40" r="13"/><path d="M95 34l12 12M107 34L95 46"/></g></svg>
+<time>2018 to 2021</time><strong>Electrical and electronics engineering</strong><p>Diploma, Government Polytechnic, Nalgonda, India. Grade 8.5 of 10.</p></li>
+<li><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="104" height="64" rx="9"/><path d="M8 25H112M30 38L20 48L30 58M52 38L62 48L52 58M76 58H98"/></g></svg>
+<time>2021 to 2024</time><strong>Computer science</strong><p>B.Tech., Jawaharlal Nehru Technological University Hyderabad, India. Grade 7.96 of 10.</p></li>
+<li><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="14" width="56" height="52" rx="8"/><path d="M44 14V4M60 14V4M76 14V4M44 76V66M60 76V66M76 76V66M32 28H18M32 52H18M102 28H88M102 52H88"/><path d="M42 40Q60 24 78 40Q60 56 42 40Z"/><circle cx="60" cy="40" r="4"/></g></svg>
+<time>Since 2025</time><strong>AI for smart sensors and actuators</strong><p>M.Eng., TH Deggendorf, Campus Cham. 55 of 90 ECTS (October 2026).</p></li>
+<li class="next"><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 74V8M34 12H92L80 27L92 42H34"/></g></svg>
+<time>Summer semester 2027</time><strong>Master’s thesis</strong><p>My next step. I am looking for a topic at a company, a research institute or a university.</p></li>
+</ol>
+</section>
+
+<section class="band tint" id="skills">
+<h2>What I can do</h2>
+<ul class="can">
+<li><h3>Connect hardware</h3><p>I read buttons, joysticks and sensors with a Raspberry Pi and an Arduino, and connect devices over a network.</p><p class="tech">Raspberry Pi, ESP32, Arduino, I²C, TCP/UDP</p></li>
+<li><h3>Work with images</h3><p>I combine ready-made models for finding objects and reading text into one working app.</p><p class="tech">OpenCV, YOLOv8, EasyOCR</p></li>
+<li><h3>Train and test models</h3><p>I train models, compare them and say clearly what the results do not prove.</p><p class="tech">PyTorch, Hugging Face Transformers, scikit-learn, Pandas, NumPy, Matplotlib</p></li>
+<li><h3>Build apps</h3><p>I put a user interface around a model and build websites with a database.</p><p class="tech">Python (main language), C++, C, Java, JavaScript, SQL, PHP, HTML, CSS, AngularJS, Streamlit, Git, Jupyter Notebook</p></li>
+</ul>
+</section>
+
 <section class="band" id="projects">
 <h2>Projects</h2>
 <div class="work">
 
-<article>
-<figure class="fig"><svg viewBox="0 0 400 250" role="img" aria-label="Two time lines. Pi 1 sends at t1, Pi 2 receives at t2 and answers at t3, Pi 1 receives at t4.">
+<article class="feat">
+<figure class="photo"><img src="raspberry-pi.jpg" width="1440" height="897" alt="Two Raspberry Pis on a desk, joined by a white network cable, with a small display, breadboards and two game controllers with coloured buttons"><figcaption>The real hardware: two Raspberry Pis, a direct network cable, a 3.5-inch display and two controllers.</figcaption></figure>
+<div class="ftext"><div><h3>Latency Challenge with two Raspberry Pis</h3>
+<p class="meta">University team project, Edge Device Architectures, grade 1.7, March to July 2026</p>
+<p>Two Raspberry Pis measure their network delay and the reaction time of two players, without the internet. The program adds the estimated delay to the time of the first player, so the game is fair for both.</p>
+<p>The test at the top of this page is a small browser version for one player.</p>
+<a class="go2" href="https://github.com/batthula31/latency-challenge-raspberry-pi">Code and report of Latency Challenge</a></div><div><p><b>How it works</b></p>
+<ul class="pts"><li>TCP for time stamps, because nothing may get lost</li><li>UDP for reactions, because speed matters more</li><li>An ADS1115 converter reads the analog joysticks over I²C</li><li>Every match is saved in a CSV file</li><li>The report covers 20 technical requirements, flowcharts and the circuit diagram</li></ul>
+</div></div>
+<div class="fside"><figure class="fig"><svg viewBox="0 0 400 250" role="img" aria-label="Two time lines. Pi 1 sends at t1, Pi 2 receives at t2 and answers at t3, Pi 1 receives at t4.">
 <g font-family="Archivo,Arial,sans-serif" font-size="17" font-weight="700" fill="var(--ink)">
 <rect x="0" y="34" width="62" height="44" rx="8" fill="var(--link)"/><rect x="0" y="164" width="62" height="44" rx="8" fill="var(--link)"/>
 <g fill="var(--bg)" text-anchor="middle"><text x="31" y="62">Pi 1</text><text x="31" y="192">Pi 2</text></g>
@@ -132,14 +197,8 @@ dl{margin:28px 0 0}dt{font-weight:700;margin-top:18px}dt:first-child{margin-top:
 <path d="M166 172l16 12 1-20zM316 71l16-12 1 20z" stroke="none"/>
 <path d="M183 186H260" stroke="var(--link)" stroke-width="8"/>
 <circle cx="110" cy="56" r="7"/><circle cx="183" cy="186" r="7"/><circle cx="260" cy="186" r="7"/><circle cx="333" cy="56" r="7"/>
-<g text-anchor="middle"><text x="110" y="36">t1</text><text x="183" y="218">t2</text><text x="260" y="218">t3</text><text x="333" y="36">t4</text><text x="221" y="126" font-size="16">network</text></g></g></svg>
-<figcaption>Round trip = (t4 − t1) − (t3 − t2). Half of it is the estimated delay in one direction.</figcaption></figure>
-<div><h3>Latency Challenge with two Raspberry Pis</h3>
-<p class="meta">University team project, Edge Device Architectures, grade 1.7, 2026</p>
-<p>Two Raspberry Pis measure their network delay and the reaction time of two players, without the internet. The program adds the estimated delay to the time of the first player, so the game is fair for both.</p>
-<p>The test at the top of this page is a small browser version for one player.</p>
-<p class="tech">Python, Pygame, TCP/UDP, I²C, ADS1115</p>
-<a class="go2" href="https://github.com/batthula31/latency-challenge-raspberry-pi">Code and report of Latency Challenge</a></div>
+<g text-anchor="middle"><text x="110" y="36">t1</text><text x="183" y="218">t2</text><text x="260" y="218">t3</text><text x="333" y="36">t4</text><text x="221" y="126" font-size="16">network</text></g></g></svg><figcaption>Round trip = (t4 − t1) − (t3 − t2). Half of it is the estimated delay in one direction.</figcaption></figure>
+<figure class="photo"><img src="game-menu.png" width="960" height="575" loading="lazy" alt="Start menu of the game Latency Challenge with the choices play 1 against 1, solo play, leaderboard, match history and status"><figcaption>The menu of the final version</figcaption></figure></div>
 </article>
 
 <article>
@@ -160,6 +219,7 @@ dl{margin:28px 0 0}dt{font-weight:700;margin-top:18px}dt:first-child{margin-top:
 <div><h3>Number plate recognition</h3>
 <p class="meta">University team project, Computer Vision, 2025</p>
 <p>A web app that finds number plates in a photo and reads them. You can upload a photo or use the camera.</p>
+<ol class="flow"><li>Photo</li><li>Find the car</li><li>Cut out and make gray</li><li>Read the text</li><li>Check that it looks like a plate</li></ol>
 <p>It uses the ready-made YOLOv8 model. The next step would be to train it on number plates and to measure how often it reads them correctly.</p>
 <p class="tech">Python, YOLOv8, EasyOCR, OpenCV, Streamlit</p>
 <a class="go2" href="https://github.com/batthula31/number-plate-recognition">Code and report of the plate reader</a></div>
@@ -173,6 +233,7 @@ dl{margin:28px 0 0}dt{font-weight:700;margin-top:18px}dt:first-child{margin-top:
 <div><h3>Code comments with Transformers</h3>
 <p class="meta">Case study, Machine Learning and Deep Learning, grade 1.3, 2025 to 2026</p>
 <p>I trained a small Transformer from scratch in PyTorch and compared it with the pre-trained model CodeT5-small. A web app shows the generated comment, a syntax check and the scores.</p>
+<p>I measured BLEU, ROUGE and the time per comment.</p>
 <p>Both models wrote poor comments. I learned why: 50 examples are far too few, and good scores on training data prove nothing.</p>
 <p class="tech">Python, PyTorch, Hugging Face, Streamlit</p>
 <a class="go2" href="https://github.com/batthula31/ai-code-comment-generator">Code of the comment generator</a></div>
@@ -185,6 +246,7 @@ dl{margin:28px 0 0}dt{font-weight:700;margin-top:18px}dt:first-child{margin-top:
 <div><h3>Diabetes prediction</h3>
 <p class="meta">Topic of my bachelor’s project, new version from 2026</p>
 <p>Six machine-learning models predict diabetes from eight medical values. The data has many missing values, so I fill them in without letting test data leak into the training.</p>
+<p>On 154 people that the best model, XGBoost, had never seen, it reached an F1 score of 0.67.</p>
 <p>The best model still misses more than a third of the people with diabetes. That is too many for medical use.</p>
 <p class="tech">Python, scikit-learn, XGBoost, Pandas</p>
 <a class="go2" href="https://github.com/batthula31/diabetes-prediction">Code and report of the diabetes project</a></div>
@@ -207,35 +269,32 @@ dl{margin:28px 0 0}dt{font-weight:700;margin-top:18px}dt:first-child{margin-top:
 <h2>More projects</h2>
 <p style="margin-top:12px">I worked on these topics during my bachelor’s degree and an internship. The code on GitHub is a new version from 2026.</p>
 <ul class="more">
-<li><h3>Private profile matching</h3><p>Finds people with the same interests while the servers see only encrypted values. Python, ElGamal encryption.</p><a class="go2" href="https://github.com/batthula31/private-profile-matching">Code of profile matching</a></li>
-<li><h3>Click fraud detection</h3><p>Checks if a real touch came before each click on an ad. Tested with simulated data. Python.</p><a class="go2" href="https://github.com/batthula31/click-fraud-detection">Code of click fraud detection</a></li>
-<li><h3>Health care website</h3><p>Patients book a free time with a doctor, and nobody gets the same time twice. PHP, MySQL.</p><a class="go2" href="https://github.com/batthula31/health-care-website">Code of the health care website</a></li>
-<li><h3>Library website</h3><p>Students search for books and request them, and the admin hands them out. PHP, MySQL.</p><a class="go2" href="https://github.com/batthula31/library-website">Code of the library website</a></li>
+<li><div class="pic"><svg viewBox="0 0 400 200" role="img" aria-label="Two encrypted values are compared. The server sees only that they match."><g font-family="Archivo,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle"><rect x="22" y="26" width="128" height="50" rx="10" fill="#1b3fd6"/><text x="86" y="57" fill="#fff">Deggendorf</text><rect x="22" y="124" width="128" height="50" rx="10" fill="#1b3fd6"/><text x="86" y="155" fill="#fff">Deggendorf</text><path d="M150 51H190M150 149H190M268 51L306 86M268 149L306 114" stroke="var(--soft)" stroke-width="4"/><g fill="none" stroke="var(--ink)" stroke-width="5"><path d="M214 44V34a15 15 0 0 1 30 0V44M214 142V132a15 15 0 0 1 30 0V142"/></g><rect x="200" y="42" width="58" height="42" rx="8" fill="var(--ink)"/><rect x="200" y="140" width="58" height="42" rx="8" fill="var(--ink)"/><circle cx="229" cy="62" r="6" fill="var(--bg)"/><circle cx="229" cy="160" r="6" fill="var(--bg)"/><circle cx="336" cy="100" r="40" fill="#38e0a0"/><text x="336" y="106" fill="#06251a">match</text></g></svg></div><h3>Private profile matching</h3><p>Finds people with the same interests while the servers see only encrypted values. Python, ElGamal encryption.</p><a class="go2" href="https://github.com/batthula31/private-profile-matching">Code of profile matching</a></li>
+<li><div class="pic"><svg viewBox="0 0 400 200" role="img" aria-label="Two clicks on a time line. One has a touch before it and is fine, the other has no touch and is reported."><g font-family="Archivo,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle"><path d="M20 112H380" stroke="var(--line)" stroke-width="5"/><circle cx="72" cy="112" r="24" fill="none" stroke="#1b3fd6" stroke-width="5"/><circle cx="72" cy="112" r="12" fill="#1b3fd6"/><text x="72" y="164" fill="var(--ink)">touch</text><path d="M150 88l30 26-13 2 8 17-9 4-8-17-8 9z" fill="#12b87a"/><text x="164" y="164" fill="var(--ink)">click</text><text x="118" y="56" fill="var(--ink)">OK</text><path d="M306 88l30 26-13 2 8 17-9 4-8-17-8 9z" fill="#ff4d4d"/><text x="320" y="164" fill="var(--ink)">click</text><text x="308" y="56" fill="var(--ink)">No touch: fraud</text></g></svg></div><h3>Click fraud detection</h3><p>Checks if a real touch came before each click on an ad. Tested with simulated data. Python.</p><a class="go2" href="https://github.com/batthula31/click-fraud-detection">Code of click fraud detection</a></li>
+<li><div class="pic"><img src="health-care.png" width="800" height="400" loading="lazy" alt="Page for booking a doctor appointment with a list of free times"></div><h3>Health care website</h3><p>Patients book a free time with a doctor, and nobody gets the same time twice. PHP, MySQL.</p><a class="go2" href="https://github.com/batthula31/health-care-website">Code of the health care website</a></li>
+<li><div class="pic"><img src="library.png" width="880" height="440" loading="lazy" alt="Start page of the library website with a book search and trending books"></div><h3>Library website</h3><p>Students search for books and request them, and the admin hands them out. PHP, MySQL.</p><a class="go2" href="https://github.com/batthula31/library-website">Code of the library website</a></li>
 </ul>
 </section>
 
-<div class="band cols">
-<section id="studies"><h2>Studies and internships</h2>
+<section class="band" id="studies">
+<h2>Studies and internships</h2>
+<div class="cols">
+<div><h3>Best grades in my master’s</h3>
+<ul class="gr"><li><b>1.3</b>Machine Learning and Deep Learning</li><li><b>1.7</b>Edge Device Architectures</li><li><b>2.0</b>Advanced Programming</li></ul>
+<p class="meta">In Germany, 1.0 is the best grade.</p>
+<h3 class="gap2">More courses</h3>
+<ul class="chips"><li>Deep Learning and Computer Vision</li><li>Autonomous Systems</li><li>Network Communication</li><li>System Design</li><li>Big Data</li></ul>
+<p class="meta">Online, Udemy: Artificial Intelligence and Machine Learning, Python for Data Science and Machine Learning</p></div>
+<div><h3>Internships</h3>
 <ol class="tl">
-<li><strong>M.Eng. Artificial Intelligence for Smart Sensors and Actuators</strong><span>TH Deggendorf, Campus Cham, since March 2025</span><span>Best grades: 1.3 in Machine and Deep Learning, 1.7 in Edge Device Architectures (1.0 is the best grade)</span></li>
-<li><strong>Internship, Java Programming for AI</strong><span>DevSkillHub, Hyderabad, May to June 2024</span></li>
-<li><strong>B.Tech. Computer Science</strong><span>Jawaharlal Nehru Technological University Hyderabad, 2021 to 2024</span></li>
-<li><strong>Internship, Web Development</strong><span>Skill Vertex, Hyderabad, October to December 2022</span></li>
-<li><strong>Diploma in Electrical and Electronics Engineering</strong><span>Government Polytechnic, Nalgonda, 2018 to 2021</span></li>
-</ol></section>
-<section id="skills"><h2>Skills</h2>
-<dl>
-<dt>Machine learning</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, Pandas, NumPy, Matplotlib</dd>
-<dt>Computer vision</dt><dd>OpenCV, YOLOv8, EasyOCR</dd>
-<dt>Hardware and networks</dt><dd>Raspberry Pi, ESP32, Arduino, I²C, TCP/UDP</dd>
-<dt>Programming</dt><dd>Python (main language), C++, C, Java, JavaScript, SQL, PHP</dd>
-<dt>Tools and web</dt><dd>Git, GitHub, Streamlit, Jupyter Notebook, HTML, CSS, AngularJS</dd>
-<dt>Languages</dt><dd>English (very good), German (beginner, A2 planned for summer 2027), Telugu (native)</dd>
-</dl></section>
+<li><strong>Java Programming for AI</strong><span>DevSkillHub, Hyderabad, May to June 2024</span><p>I worked with machine-learning algorithms in Java libraries such as Weka, and practised object-oriented programming, debugging and Git.</p></li>
+<li><strong>Web Development</strong><span>Skill Vertex, Hyderabad, October to December 2022</span><p>I built web pages with HTML, CSS, JavaScript and AngularJS and the server side with PHP and SQL, and learned to test and deploy them.</p></li>
+</ol></div>
 </div>
+</section>
 </main>
 
-<footer class="band blue" id="contact">
+<footer class="band blue" id="contact"><svg class="pcb" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#3457ea" stroke-width="5" stroke-linejoin="round"><path d="M1400 60H1220L1130 150H900"/><path d="M1400 100H1240L1150 190H980"/><path d="M1400 610H1180L1090 520H1010"/><path d="M1400 650H1160L1060 550V470"/><path d="M0 640H300L380 560H700L760 620V700"/><path d="M560 0V60L620 120H760"/><path d="M600 0V44L640 84H820"/></g><g fill="#1b3fd6" stroke="#3457ea" stroke-width="5"><circle cx="888" cy="150" r="11"/><circle cx="968" cy="190" r="11"/><circle cx="998" cy="520" r="11"/><circle cx="1060" cy="458" r="11"/><circle cx="772" cy="120" r="11"/><circle cx="832" cy="84" r="11"/></g><g class="sig" fill="none" stroke="#38e0a0" stroke-width="5" stroke-linecap="round"><path pathLength="100" d="M0 640H300L380 560H700L760 620V700"/><path pathLength="100" d="M1400 60H1220L1130 150H900"/></g></svg>
 <h2>Do you have a thesis topic or a job for me?</h2>
 <a class="mail" href="mailto:batthulasrikar123@gmail.com">batthulasrikar123@gmail.com</a>
 <div class="links"><a class="btn main" href="Srikar_Batthula_CV.pdf">CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/srikar-batthula-71b3a71a3">LinkedIn</a><a class="btn" href="https://github.com/batthula31">GitHub</a></div>
